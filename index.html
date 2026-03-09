@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Nuclear Energy and Climate Change</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+font-family: Arial;
+margin:40px;
+background:#f5f5f5;
+}
+
+h1{
+text-align:center;
+}
+
+.section{
+background:white;
+padding:25px;
+margin:30px auto;
+max-width:900px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+canvas{
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Nuclear Energy as a Solution to Climate Change</h1>
+
+<div class="section">
+<h2>Lifecycle CO₂ Emissions by Energy Source</h2>
+<canvas id="emissionsChart"></canvas>
+</div>
+
+<script>
+new Chart(document.getElementById("emissionsChart"), {
+type: "bar",
+data: {
+labels: ["Coal","Gas","Solar","Wind","Nuclear"],
+datasets: [{
+label: "gCO2 per kWh",
+data: [820,490,45,11,12]
+}]
+}
+});
+</script>
+
+</body>
+</html>
