@@ -1,55 +1,283 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta charset="UTF-8">
 <title>Nuclear Energy and Climate Change</title>
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
+
 body{
-font-family: Arial;
-margin:40px;
-background:#f5f5f5;
+margin:0;
+font-family:Arial;
+background:#0f172a;
+color:white;
 }
 
-h1{
+header{
 text-align:center;
+padding:90px 20px;
+background:linear-gradient(135deg,#1e293b,#020617);
+}
+
+header h1{
+font-size:52px;
+margin-bottom:10px;
+}
+
+header p{
+font-size:20px;
+color:#94a3b8;
 }
 
 .section{
-background:white;
-padding:25px;
-margin:30px auto;
-max-width:900px;
-border-radius:10px;
-box-shadow:0 3px 10px rgba(0,0,0,0.1);
+max-width:1100px;
+margin:auto;
+padding:60px 20px;
+}
+
+.card{
+background:#1e293b;
+padding:30px;
+border-radius:14px;
+margin-top:30px;
+box-shadow:0 10px 20px rgba(0,0,0,0.4);
+}
+
+h2{
+margin-bottom:10px;
 }
 
 canvas{
 margin-top:20px;
 }
+
+.simulator{
+margin-top:20px;
+}
+
+input{
+width:100%;
+}
+
+.result{
+font-size:24px;
+margin-top:20px;
+color:#38bdf8;
+}
+
+footer{
+text-align:center;
+padding:40px;
+color:#94a3b8;
+}
+
 </style>
 </head>
 
 <body>
 
-<h1>Nuclear Energy as a Solution to Climate Change</h1>
+<header>
+<h1>Nuclear Energy and Climate Change</h1>
+<p>Data-driven insights into the role of nuclear power in decarbonisation</p>
+</header>
+
 
 <div class="section">
-<h2>Lifecycle CO₂ Emissions by Energy Source</h2>
-<canvas id="emissionsChart"></canvas>
+
+<h2>The Climate Challenge</h2>
+
+<div class="card">
+<p>
+Global energy systems still rely heavily on fossil fuels.  
+Electricity generation is responsible for a major share of global carbon emissions.
+Decarbonising electricity production is therefore one of the most important steps in addressing climate change.
+</p>
+
+<canvas id="co2Chart"></canvas>
 </div>
 
+</div>
+
+
+<div class="section">
+
+<h2>Lifecycle Emissions of Energy Sources</h2>
+
+<div class="card">
+
+<p>
+Different energy technologies emit vastly different amounts of greenhouse gases across their lifecycle.
+</p>
+
+<canvas id="emissionsChart"></canvas>
+
+</div>
+
+</div>
+
+
+<div class="section">
+
+<h2>Global Electricity Mix</h2>
+
+<div class="card">
+
+<p>
+Despite the rapid growth of renewable energy, fossil fuels still dominate global electricity generation.
+</p>
+
+<canvas id="mixChart"></canvas>
+
+</div>
+
+</div>
+
+
+<div class="section">
+
+<h2>Power Plant Reliability</h2>
+
+<div class="card">
+
+<p>
+Nuclear power plants operate with very high capacity factors, meaning they produce electricity consistently.
+</p>
+
+<canvas id="capacityChart"></canvas>
+
+</div>
+
+</div>
+
+
+<div class="section">
+
+<h2>Countries Using Nuclear Power</h2>
+
+<div class="card">
+
+<p>
+Several countries rely heavily on nuclear energy as a major component of their low-carbon electricity systems.
+</p>
+
+<canvas id="countryChart"></canvas>
+
+</div>
+
+</div>
+
+
+<div class="section">
+
+<h2>Interactive Simulation</h2>
+
+<div class="card">
+
+<p>
+Move the slider to simulate replacing coal electricity with nuclear power.
+</p>
+
+<div class="simulator">
+
+<label>Replace Coal with Nuclear (% of coal generation)</label>
+
+<input type="range" min="0" max="100" value="0" id="slider">
+
+<div class="result" id="result">
+CO₂ reduction: 0%
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<footer>
+Data sources: IPCC lifecycle emissions studies and global energy statistics
+</footer>
+
+
 <script>
-new Chart(document.getElementById("emissionsChart"), {
-type: "bar",
-data: {
-labels: ["Coal","Gas","Solar","Wind","Nuclear"],
-datasets: [{
-label: "gCO2 per kWh",
-data: [820,490,45,11,12]
+
+
+new Chart(document.getElementById("co2Chart"),{
+type:"line",
+data:{
+labels:["1990","1995","2000","2005","2010","2015","2020","2023"],
+datasets:[{
+label:"Global CO₂ emissions (Gt)",
+data:[22,23,25,29,33,34,33,37],
+fill:false
 }]
 }
 });
+
+
+new Chart(document.getElementById("emissionsChart"),{
+type:"bar",
+data:{
+labels:["Coal","Gas","Solar","Wind","Nuclear"],
+datasets:[{
+label:"Lifecycle emissions (gCO₂/kWh)",
+data:[820,490,48,11,12]
+}]
+}
+});
+
+
+new Chart(document.getElementById("mixChart"),{
+type:"pie",
+data:{
+labels:["Coal","Gas","Hydro","Nuclear","Wind","Solar"],
+datasets:[{
+data:[36,23,16,10,5,2]
+}]
+}
+});
+
+
+new Chart(document.getElementById("capacityChart"),{
+type:"bar",
+data:{
+labels:["Nuclear","Coal","Gas","Wind","Solar"],
+datasets:[{
+label:"Capacity Factor %",
+data:[92,55,56,35,25]
+}]
+}
+});
+
+
+new Chart(document.getElementById("countryChart"),{
+type:"bar",
+data:{
+labels:["France","Sweden","USA","South Korea","Canada"],
+datasets:[{
+label:"Nuclear share of electricity (%)",
+data:[70,40,20,30,15]
+}]
+}
+});
+
+
+const slider = document.getElementById("slider")
+const result = document.getElementById("result")
+
+slider.oninput=function(){
+
+let value=this.value
+
+let reduction=value*0.7
+
+result.innerHTML="Estimated CO₂ reduction: "+reduction.toFixed(1)+"%"
+
+}
+
+
 </script>
 
 </body>
