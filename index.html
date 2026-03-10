@@ -1,282 +1,457 @@
 <!DOCTYPE html>
 <html>
+
 <head>
+
 <meta charset="UTF-8">
 <title>Nuclear Energy and Climate Change</title>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
 <style>
 
 body{
-margin:0;
 font-family:Arial;
-background:#0f172a;
+margin:0;
+background:#0b1320;
+color:#e5e7eb;
+line-height:1.7;
+}
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+background:#020617;
+padding:18px;
+text-align:center;
+z-index:1000;
+}
+
+.navbar a{
 color:white;
+margin:0 18px;
+text-decoration:none;
 }
 
 header{
+padding:140px 20px;
 text-align:center;
-padding:90px 20px;
-background:linear-gradient(135deg,#1e293b,#020617);
-}
-
-header h1{
-font-size:52px;
-margin-bottom:10px;
-}
-
-header p{
-font-size:20px;
-color:#94a3b8;
+margin-top:60px;
 }
 
 .section{
 max-width:1100px;
 margin:auto;
-padding:60px 20px;
+padding:80px 20px;
 }
 
 .card{
-background:#1e293b;
+background:#111827;
 padding:30px;
-border-radius:14px;
-margin-top:30px;
-box-shadow:0 10px 20px rgba(0,0,0,0.4);
-}
-
-h2{
-margin-bottom:10px;
+border-radius:12px;
+margin-top:20px;
 }
 
 canvas{
 margin-top:20px;
 }
 
-.simulator{
+#map{
+height:560px;
 margin-top:20px;
 }
 
-input{
-width:100%;
+.legend{
+background:white;
+padding:10px;
+color:black;
+line-height:18px;
+border-radius:6px;
+}
+
+.legend i{
+width:18px;
+height:18px;
+float:left;
+margin-right:8px;
+opacity:0.9;
+}
+
+.source{
+font-size:14px;
+color:#9ca3af;
+margin-top:10px;
+}
+
+.simulator p{
+font-size:18px;
+margin:8px 0;
 }
 
 .result{
 font-size:24px;
-margin-top:20px;
 color:#38bdf8;
-}
-
-footer{
-text-align:center;
-padding:40px;
-color:#94a3b8;
+margin-top:15px;
 }
 
 </style>
+
 </head>
 
 <body>
 
+<nav class="navbar">
+
+<a href="#mix">Electricity Mix</a>
+<a href="#emissions">Emissions</a>
+<a href="#trend">Nuclear Growth</a>
+<a href="#mapsection">World Map</a>
+<a href="#simulation">CO₂ Simulation</a>
+
+</nav>
+
 <header>
+
 <h1>Nuclear Energy and Climate Change</h1>
-<p>Data-driven insights into the role of nuclear power in decarbonisation</p>
+
+<p>Data-driven exploration of nuclear power and global decarbonisation.</p>
+
 </header>
 
 
-<div class="section">
-
-<h2>The Climate Challenge</h2>
-
-<div class="card">
-<p>
-Global energy systems still rely heavily on fossil fuels.  
-Electricity generation is responsible for a major share of global carbon emissions.
-Decarbonising electricity production is therefore one of the most important steps in addressing climate change.
-</p>
-
-<canvas id="co2Chart"></canvas>
-</div>
-
-</div>
-
-
-<div class="section">
-
-<h2>Lifecycle Emissions of Energy Sources</h2>
-
-<div class="card">
-
-<p>
-Different energy technologies emit vastly different amounts of greenhouse gases across their lifecycle.
-</p>
-
-<canvas id="emissionsChart"></canvas>
-
-</div>
-
-</div>
-
-
-<div class="section">
+<div class="section" id="mix">
 
 <h2>Global Electricity Mix</h2>
 
 <div class="card">
 
-<p>
-Despite the rapid growth of renewable energy, fossil fuels still dominate global electricity generation.
-</p>
-
 <canvas id="mixChart"></canvas>
 
+<div class="source">
+Source: International Energy Agency
 </div>
 
 </div>
 
+</div>
 
-<div class="section">
 
-<h2>Power Plant Reliability</h2>
+<div class="section" id="emissions">
+
+<h2>Lifecycle Carbon Emissions</h2>
+
+<div class="card">
+
+<canvas id="emissionsChart"></canvas>
+
+<div class="source">
+Source: IPCC lifecycle assessments
+</div>
+
+</div>
+
+</div>
+
+
+<div class="section" id="trend">
+
+<h2>Growth of Nuclear Electricity</h2>
+
+<div class="card">
+
+<canvas id="trendChart"></canvas>
+
+<div class="source">
+Source: International Energy Agency
+</div>
+
+</div>
+
+</div>
+
+
+<div class="section" id="mapsection">
+
+<h2>Nuclear Share of Electricity by Country</h2>
+
+<div class="card">
+
+<div id="map"></div>
+
+<div class="source">
+Data: World Nuclear Association & IAEA
+</div>
+
+</div>
+
+</div>
+
+
+<div class="section" id="simulation">
+
+<h2>CO₂ Reduction Simulation</h2>
 
 <div class="card">
 
 <p>
-Nuclear power plants operate with very high capacity factors, meaning they produce electricity consistently.
+Coal power produces about <b>820 gCO₂ per kWh</b>,
+while nuclear power produces about <b>12 gCO₂ per kWh</b>
+according to lifecycle assessments from the IPCC.
 </p>
-
-<canvas id="capacityChart"></canvas>
-
-</div>
-
-</div>
-
-
-<div class="section">
-
-<h2>Countries Using Nuclear Power</h2>
-
-<div class="card">
 
 <p>
-Several countries rely heavily on nuclear energy as a major component of their low-carbon electricity systems.
+Use the slider to simulate replacing coal electricity with nuclear energy.
 </p>
-
-<canvas id="countryChart"></canvas>
-
-</div>
-
-</div>
-
-
-<div class="section">
-
-<h2>Interactive Simulation</h2>
-
-<div class="card">
 
 <p>
-Move the slider to simulate replacing coal electricity with nuclear power.
+<b>Coal electricity replaced:</b>
+<span id="percent">0%</span>
 </p>
-
-<div class="simulator">
-
-<label>Replace Coal with Nuclear (% of coal generation)</label>
 
 <input type="range" min="0" max="100" value="0" id="slider">
 
-<div class="result" id="result">
-CO₂ reduction: 0%
+<div class="simulator">
+
+<p>Electricity replaced: <span id="energy">0</span> TWh</p>
+
+<p>CO₂ from coal: <span id="coalCO2">0</span> Mt</p>
+
+<p>CO₂ from nuclear: <span id="nuclearCO2">0</span> Mt</p>
+
+<p class="result">
+Total CO₂ reduction: <span id="reduction">0</span> Mt
+</p>
+
+</div>
+
+<div class="source">
+Emission factors: IPCC lifecycle emissions database
 </div>
 
 </div>
 
 </div>
-
-</div>
-
-
-<footer>
-Data sources: IPCC lifecycle emissions studies and global energy statistics
-</footer>
 
 
 <script>
 
 
-new Chart(document.getElementById("co2Chart"),{
-type:"line",
+new Chart(document.getElementById("mixChart"),{
+
+type:"pie",
+
 data:{
-labels:["1990","1995","2000","2005","2010","2015","2020","2023"],
+labels:["Coal","Gas","Hydro","Nuclear","Wind","Solar"],
+
 datasets:[{
-label:"Global CO₂ emissions (Gt)",
-data:[22,23,25,29,33,34,33,37],
-fill:false
+
+data:[35,22,14,9,8,7]
+
 }]
+
 }
-});
+
+})
 
 
 new Chart(document.getElementById("emissionsChart"),{
+
 type:"bar",
+
 data:{
 labels:["Coal","Gas","Solar","Wind","Nuclear"],
+
 datasets:[{
-label:"Lifecycle emissions (gCO₂/kWh)",
+
+label:"gCO2 per kWh",
+
 data:[820,490,48,11,12]
+
 }]
+
 }
-});
+
+})
 
 
-new Chart(document.getElementById("mixChart"),{
-type:"pie",
+new Chart(document.getElementById("trendChart"),{
+
+type:"line",
+
 data:{
-labels:["Coal","Gas","Hydro","Nuclear","Wind","Solar"],
+
+labels:["1970","1980","1990","2000","2010","2020","2024"],
+
 datasets:[{
-data:[36,23,16,10,5,2]
+
+label:"Global nuclear electricity (TWh)",
+
+data:[200,700,2000,2600,2700,2550,2600],
+
+fill:false
+
 }]
+
 }
-});
+
+})
 
 
-new Chart(document.getElementById("capacityChart"),{
-type:"bar",
-data:{
-labels:["Nuclear","Coal","Gas","Wind","Solar"],
-datasets:[{
-label:"Capacity Factor %",
-data:[92,55,56,35,25]
-}]
+var map=L.map('map',{
+center:[25,0],
+zoom:2,
+minZoom:2,
+maxZoom:4,
+maxBounds:[
+[-60,-180],
+[85,180]
+]
+})
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map)
+
+
+function getColor(d){
+
+return d>60?"#1d4ed8":
+d>40?"#2563eb":
+d>20?"#3b82f6":
+d>10?"#60a5fa":
+d>1?"#93c5fd":
+"#374151"
+
 }
-});
 
 
-new Chart(document.getElementById("countryChart"),{
-type:"bar",
-data:{
-labels:["France","Sweden","USA","South Korea","Canada"],
-datasets:[{
-label:"Nuclear share of electricity (%)",
-data:[70,40,20,30,15]
-}]
+var nuclearData={
+
+"France":63,
+"Slovakia":59,
+"Ukraine":55,
+"Hungary":46,
+"Belgium":47,
+"Sweden":31,
+"Finland":33,
+"Czechia":37,
+"Bulgaria":34,
+"Slovenia":37,
+"United States of America":19,
+"Canada":15,
+"United Kingdom":15,
+"Spain":20,
+"China":5,
+"India":3,
+"Japan":7,
+"South Korea":29,
+"Russia":20,
+"United Arab Emirates":18,
+"Brazil":3,
+"Argentina":7,
+"South Africa":5,
+"Romania":19,
+"Switzerland":36
+
 }
-});
 
 
-const slider = document.getElementById("slider")
-const result = document.getElementById("result")
+function style(feature){
+
+var name=feature.properties.name
+
+var value=nuclearData[name]||0
+
+return{
+fillColor:getColor(value),
+weight:1.5,
+color:"#222",
+fillOpacity:0.75
+}
+
+}
+
+
+fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+L.geoJson(data,{
+
+style:style,
+
+onEachFeature:function(feature,layer){
+
+var name=feature.properties.name
+
+var value=nuclearData[name]||0
+
+layer.bindPopup("<b>"+name+"</b><br>Nuclear electricity share: "+value+"%")
+
+}
+
+}).addTo(map)
+
+})
+
+
+
+var legend=L.control({position:"bottomright"})
+
+legend.onAdd=function(){
+
+var div=L.DomUtil.create("div","legend")
+
+div.innerHTML += "<b>Nuclear electricity share</b><br>"
+div.innerHTML += "<i style='background:#374151'></i> 0%<br>"
+div.innerHTML += "<i style='background:#93c5fd'></i> 1–10%<br>"
+div.innerHTML += "<i style='background:#60a5fa'></i> 10–20%<br>"
+div.innerHTML += "<i style='background:#3b82f6'></i> 20–40%<br>"
+div.innerHTML += "<i style='background:#2563eb'></i> 40–60%<br>"
+div.innerHTML += "<i style='background:#1d4ed8'></i> 60%+"
+
+return div
+
+}
+
+legend.addTo(map)
+
+
+
+const slider=document.getElementById("slider")
 
 slider.oninput=function(){
 
-let value=this.value
+let totalCoal=10000
 
-let reduction=value*0.7
+let replaced=this.value/100
 
-result.innerHTML="Estimated CO₂ reduction: "+reduction.toFixed(1)+"%"
+let replacedEnergy=totalCoal*replaced
+
+let coalFactor=820
+let nuclearFactor=12
+
+let coalEmissions=replacedEnergy*coalFactor/1000
+
+let nuclearEmissions=replacedEnergy*nuclearFactor/1000
+
+let saved=coalEmissions-nuclearEmissions
+
+document.getElementById("percent").innerHTML=this.value+"%"
+
+document.getElementById("energy").innerHTML=replacedEnergy.toFixed(0)
+
+document.getElementById("coalCO2").innerHTML=coalEmissions.toFixed(0)
+
+document.getElementById("nuclearCO2").innerHTML=nuclearEmissions.toFixed(0)
+
+document.getElementById("reduction").innerHTML=saved.toFixed(0)
 
 }
-
 
 </script>
 
